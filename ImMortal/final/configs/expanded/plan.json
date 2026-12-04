@@ -1,0 +1,86 @@
+{
+  "unit_samples": 524288,
+  "config": {
+    "batch": 512,
+    "loader": "native",
+    "optimizer": "adamw",
+    "precision": "fp16",
+    "initialization": "default",
+    "depth": 40,
+    "channels": 192,
+    "lr": 0.0004,
+    "weight_decay": 0.1,
+    "family": "implementation",
+    "bn_samplewise": true
+  },
+  "arms": {
+    "A": {
+      "goals": [
+        0
+      ],
+      "conditioned": false,
+      "weight_beta": 0
+    },
+    "C": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": true,
+      "weight_beta": 0
+    },
+    "W": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": true,
+      "weight_beta": 0.5
+    },
+    "PW": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": false,
+      "weight_beta": 0.5
+    },
+    "P": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": false,
+      "weight_beta": 0
+    }
+  },
+  "continuation_peak_lr": 0.0002,
+  "label_scales": [
+    1.0,
+    6.60329322093916,
+    6.476653042365394
+  ],
+  "checkpoint_samples": 32768,
+  "checkpoint_seconds": 90,
+  "seeds": [
+    202611124,
+    202611125,
+    202611126
+  ],
+  "arena": {
+    "deal_start": 202632100,
+    "key": 2026112102,
+    "deals": 64
+  },
+  "primary": "Expanded cohort at 2097152 presentations, standard mode. W-A and C-A; two paired 97.5% percentile intervals (Bonferroni family). Other contrasts descriptive 95%.",
+  "acceptance": "Improvement supported for a primary contrast if adjusted lower bound exceeds zero. Report seed-specific effects irrespective of sign. Equal numbers of complete four-seat rotations required; no optional extra deals.",
+  "unit": "524288 decision presentations, approximate passes reported using actual unique row counts.",
+  "paired_budget": "Small b4 vs expanded b4 at fixed examples; small b1 vs expanded b4 at approximately one pass; small b4 vs expanded b16 at approximately four passes. Same stage schedule at equal-example comparisons. Equal-pass comparisons also differ in updates and LR stages.",
+  "data": "800 existing, plus 200 random policy-training matches per month from the verified GRP training manifest. Fixed original training-only goal scales and weight normalization.",
+  "inference": "FP32, frozen milestone original opponent, four seats per deal, 3 training seeds, bootstrap resamples whole deals jointly across methods and seeds. Seed uncertainty reported separately.",
+  "final_test": "Logged test sealed during all development. Held-out simulator deals fixed once. Do not tune on final simulator outcomes."
+}

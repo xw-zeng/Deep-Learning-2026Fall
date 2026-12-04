@@ -1,0 +1,547 @@
+{
+  "specialists": {
+    "passed": true,
+    "jobs": 30,
+    "seeds": [
+      202611124,
+      202611125,
+      202611126
+    ],
+    "new_games": 1536,
+    "contrasts": {
+      "F_minus_C_first_rate": {
+        "mean": 0.009114583333333334,
+        "seed_differences": [
+          0.01171875,
+          -0.0078125,
+          0.0234375
+        ],
+        "deal_bootstrap_interval": [
+          -0.036458333333333336,
+          0.0546875
+        ],
+        "level": 0.95,
+        "deals": 64
+      },
+      "F_minus_A_first_rate": {
+        "mean": 0.006510416666666667,
+        "seed_differences": [
+          0.03515625,
+          -0.0234375,
+          0.0078125
+        ],
+        "deal_bootstrap_interval": [
+          -0.03125,
+          0.045572916666666664
+        ],
+        "level": 0.95,
+        "deals": 64
+      },
+      "L_minus_C_last_rate": {
+        "mean": -0.026041666666666664,
+        "seed_differences": [
+          -0.0234375,
+          -0.02734375,
+          -0.02734375
+        ],
+        "deal_bootstrap_interval": [
+          -0.05859375,
+          0.005208333333333334
+        ],
+        "level": 0.95,
+        "deals": 64
+      },
+      "L_minus_A_last_rate": {
+        "mean": 0.014322916666666666,
+        "seed_differences": [
+          0.0234375,
+          0.01953125,
+          0.0
+        ],
+        "deal_bootstrap_interval": [
+          -0.015625,
+          0.04296875
+        ],
+        "level": 0.95,
+        "deals": 64
+      }
+    },
+    "queue_sha256": "3a96ce47287652b57442b96494d04e9ca589ae57e3669f4b5c56e31cded451da"
+  },
+  "adjacent_rank": {
+    "passed": true,
+    "jobs": 36,
+    "verified_raw_games": 3072,
+    "results": {
+      "F": {
+        "seeds": [
+          202611124,
+          202611125,
+          202611126
+        ],
+        "rates": [
+          [
+            [
+              0.265625,
+              0.23828125,
+              0.24609375,
+              0.25
+            ],
+            [
+              0.28125,
+              0.30078125,
+              0.21875,
+              0.19921875
+            ]
+          ],
+          [
+            [
+              0.203125,
+              0.30859375,
+              0.24609375,
+              0.2421875
+            ],
+            [
+              0.25,
+              0.234375,
+              0.26953125,
+              0.24609375
+            ]
+          ],
+          [
+            [
+              0.28125,
+              0.2265625,
+              0.28125,
+              0.2109375
+            ],
+            [
+              0.25390625,
+              0.27734375,
+              0.27734375,
+              0.19140625
+            ]
+          ]
+        ],
+        "contrasts": [
+          {
+            "mean": -0.01171875,
+            "seed_differences": [
+              -0.015625,
+              -0.046875,
+              0.02734375
+            ],
+            "deal_bootstrap_interval": [
+              -0.04296875,
+              0.01953125
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": -0.013020833333333334,
+            "seed_differences": [
+              -0.0625,
+              0.07421875,
+              -0.05078125
+            ],
+            "deal_bootstrap_interval": [
+              -0.0546875,
+              0.02734375
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": 0.002604166666666666,
+            "seed_differences": [
+              0.02734375,
+              -0.0234375,
+              0.00390625
+            ],
+            "deal_bootstrap_interval": [
+              -0.036458333333333336,
+              0.04036458333333333
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": 0.022135416666666664,
+            "seed_differences": [
+              0.05078125,
+              -0.00390625,
+              0.01953125
+            ],
+            "deal_bootstrap_interval": [
+              -0.009114583333333334,
+              0.05598958333333333
+            ],
+            "level": 0.95,
+            "deals": 64
+          }
+        ]
+      },
+      "L": {
+        "seeds": [
+          202611124,
+          202611125,
+          202611126
+        ],
+        "rates": [
+          [
+            [
+              0.25390625,
+              0.25,
+              0.26953125,
+              0.2265625
+            ],
+            [
+              0.3046875,
+              0.25,
+              0.265625,
+              0.1796875
+            ]
+          ],
+          [
+            [
+              0.26953125,
+              0.2109375,
+              0.28515625,
+              0.234375
+            ],
+            [
+              0.2265625,
+              0.265625,
+              0.265625,
+              0.2421875
+            ]
+          ],
+          [
+            [
+              0.24609375,
+              0.29296875,
+              0.23046875,
+              0.23046875
+            ],
+            [
+              0.25390625,
+              0.234375,
+              0.28515625,
+              0.2265625
+            ]
+          ]
+        ],
+        "contrasts": [
+          {
+            "mean": -0.005208333333333333,
+            "seed_differences": [
+              -0.05078125,
+              0.04296875,
+              -0.0078125
+            ],
+            "deal_bootstrap_interval": [
+              -0.037760416666666664,
+              0.02734375
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": 0.0013020833333333335,
+            "seed_differences": [
+              0.0,
+              -0.0546875,
+              0.05859375
+            ],
+            "deal_bootstrap_interval": [
+              -0.041666666666666664,
+              0.04427083333333333
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": -0.010416666666666666,
+            "seed_differences": [
+              0.00390625,
+              0.01953125,
+              -0.0546875
+            ],
+            "deal_bootstrap_interval": [
+              -0.053385416666666664,
+              0.03125
+            ],
+            "level": 0.95,
+            "deals": 64
+          },
+          {
+            "mean": 0.014322916666666666,
+            "seed_differences": [
+              0.046875,
+              -0.0078125,
+              0.00390625
+            ],
+            "deal_bootstrap_interval": [
+              -0.01953125,
+              0.04817708333333333
+            ],
+            "level": 0.95,
+            "deals": 64
+          }
+        ]
+      }
+    },
+    "queue_sha256": "5d51a409b10968793e281b536f5c17c7def7a4f2757fdfb8a3dcc493ecf1a0de",
+    "diagnostic": {
+      "training_matches": 3200,
+      "decision_rows": 2074949,
+      "fraction": 0.25,
+      "min_relative_rms": 0.05,
+      "goals": [
+        "F",
+        "L"
+      ],
+      "close_decisions": [
+        123764,
+        134374
+      ],
+      "std_reference": [
+        0.8760509303769556,
+        0.861228399405789
+      ],
+      "std_new": [
+        0.8760509303769589,
+        0.8612283994057832
+      ],
+      "label_scales": [
+        6.943645700717459,
+        6.820583175528586
+      ],
+      "relative_rms": [
+        0.507624549721247,
+        0.4910387786753177
+      ],
+      "eligible": [
+        true,
+        true
+      ],
+      "rewards_sha256": "aa831707f1d541e4b496b4ac8542de3db6dfaa732caa6b039e6fbb6a28e1aa4d"
+    }
+  },
+  "four_pass_switch": {
+    "passed": true,
+    "results": {
+      "C": {
+        "202611124": {
+          "decisions": 3427,
+          "one_switches": 1,
+          "one_matches": 1,
+          "four_switches": 11,
+          "four_matches": 9,
+          "qualifies": true
+        },
+        "202611125": {
+          "decisions": 3427,
+          "one_switches": 5,
+          "one_matches": 4,
+          "four_switches": 4,
+          "four_matches": 3,
+          "qualifies": false
+        },
+        "202611126": {
+          "decisions": 3427,
+          "one_switches": 3,
+          "one_matches": 3,
+          "four_switches": 13,
+          "four_matches": 11,
+          "qualifies": true
+        }
+      },
+      "W": {
+        "202611124": {
+          "decisions": 3427,
+          "one_switches": 10,
+          "one_matches": 9,
+          "four_switches": 9,
+          "four_matches": 8,
+          "qualifies": false
+        },
+        "202611125": {
+          "decisions": 3427,
+          "one_switches": 10,
+          "one_matches": 8,
+          "four_switches": 10,
+          "four_matches": 9,
+          "qualifies": false
+        },
+        "202611126": {
+          "decisions": 3427,
+          "one_switches": 6,
+          "one_matches": 6,
+          "four_switches": 14,
+          "four_matches": 11,
+          "qualifies": true
+        }
+      }
+    },
+    "eligible": [
+      "C"
+    ],
+    "effects": {
+      "C": {
+        "first": {
+          "mean": -0.0026041666666666665,
+          "seed_differences": [
+            -0.015625,
+            0.0,
+            0.0078125
+          ],
+          "deal_bootstrap_interval": [
+            -0.020833333333333332,
+            0.015625
+          ],
+          "level": 0.95,
+          "deals": 32
+        },
+        "last": {
+          "mean": -0.005208333333333333,
+          "seed_differences": [
+            0.0,
+            -0.0078125,
+            -0.0078125
+          ],
+          "deal_bootstrap_interval": [
+            -0.015625,
+            0.005208333333333333
+          ],
+          "level": 0.95,
+          "deals": 32
+        }
+      }
+    },
+    "verified_games": 1152,
+    "plan_sha256": "2aa23843a9a653c085a9d681d7a92c92074e85d36640b82cd337a51bb34563c0"
+  },
+  "goal_switch_diagnostic": {
+    "decision": {
+      "weak_switching": true,
+      "replicated_directional_effect": false,
+      "run_pilot": true
+    },
+    "pilot": {
+      "H": {
+        "decisions": 3427,
+        "switches": 30,
+        "affected_matches": 18,
+        "percent": 0.8754012255617157
+      },
+      "C": {
+        "decisions": 3427,
+        "switches": 6,
+        "affected_matches": 6,
+        "percent": 0.17508024511234316
+      },
+      "standard_A_digests_match": true,
+      "sample_order_matches": true,
+      "development_gate": false,
+      "expansion_supported": false
+    },
+    "training_budget_comparison": {
+      "C": {
+        "one_pass": {
+          "mean": -0.26171875,
+          "seed_differences": [
+            -0.3515625,
+            -0.322265625,
+            -0.111328125
+          ],
+          "deal_bootstrap_interval": [
+            -0.470703125,
+            -0.046875
+          ],
+          "level": 0.95,
+          "deals": 64
+        },
+        "four_passes": {
+          "mean": 0.04296875,
+          "seed_differences": [
+            0.0703125,
+            0.041015625,
+            0.017578125
+          ],
+          "deal_bootstrap_interval": [
+            -0.158203125,
+            0.232421875
+          ],
+          "level": 0.95,
+          "deals": 64
+        },
+        "change_in_advantage": {
+          "mean": 0.3046875,
+          "seed_differences": [
+            0.421875,
+            0.36328125,
+            0.12890625
+          ],
+          "deal_bootstrap_interval": [
+            0.015625,
+            0.583984375
+          ],
+          "level": 0.95,
+          "deals": 64
+        }
+      },
+      "W": {
+        "one_pass": {
+          "mean": -0.224609375,
+          "seed_differences": [
+            -0.357421875,
+            -0.275390625,
+            -0.041015625
+          ],
+          "deal_bootstrap_interval": [
+            -0.44921875,
+            -0.009765625
+          ],
+          "level": 0.95,
+          "deals": 64
+        },
+        "four_passes": {
+          "mean": 0.08203125,
+          "seed_differences": [
+            0.216796875,
+            -0.09375,
+            0.123046875
+          ],
+          "deal_bootstrap_interval": [
+            -0.10546875,
+            0.279296875
+          ],
+          "level": 0.95,
+          "deals": 64
+        },
+        "change_in_advantage": {
+          "mean": 0.306640625,
+          "seed_differences": [
+            0.57421875,
+            0.181640625,
+            0.1640625
+          ],
+          "deal_bootstrap_interval": [
+            0.0078125,
+            0.62109375
+          ],
+          "level": 0.95,
+          "deals": 64
+        }
+      }
+    }
+  },
+  "terminal_test": {
+    "passed": true,
+    "policies": 9,
+    "matches": 100,
+    "summary_sha256": "c6a1a0939bc7feb5b7594a3f33df44e26ccec76789b15f561c7ddf62e06a191a"
+  }
+}

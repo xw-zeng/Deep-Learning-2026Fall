@@ -1,0 +1,72 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "purpose": "Single-factor Huber regression loss on original GRP round-delta labels",
+  "configurations": {
+    "huber_A": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    }
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "created_unix": 1794553274.7218716,
+  "target_A": "Phi(k+1,p)-Phi(k,p), terminal Phi=Z(p); existing combined_impl checkpoints reused",
+  "loss": "mean Huber_delta1(Q_chosen,y_A)+5*CQL+0.2*next_rank_CE; no extra0.5 multiplier",
+  "training_budget": {
+    "new_H_runs": 2,
+    "reused_A_runs": 2,
+    "samples_each": 524288,
+    "policy_games": 800,
+    "from_random_initialization": true
+  },
+  "arena_plan": {
+    "exploration_deal_start": 202611400,
+    "fresh_deal_start": 202611800,
+    "deal_key": 20261113,
+    "shared_deal_seeds": 32,
+    "deal_batch_size": 8,
+    "seats": 4,
+    "opponent": "frozen original baseline seed202611124",
+    "exploration_new_games": 256,
+    "exploration_cached_games": 256,
+    "fresh_conditional_games": 512,
+    "FP32_all_models": true
+  },
+  "analysis": {
+    "exploration": "H versus cached A on32 previously viewed deal seeds; descriptive, not independent confirmation",
+    "confirmation_gate": "mean confirmation50 accuracy H-A >= -0.01 AND exploratory points H-A >0 in EACH training seed",
+    "fresh_primary": "Conditional512 fresh A/H games,32 full paired deal clusters,20k bootstrap seed202611173",
+    "exploration_bootstrap_seed": 202611171,
+    "validation_bootstrap_seed": 202611172,
+    "noninferiority_margin": 0.15,
+    "clear_benefit_gate": "fresh95% lower bound>0 AND positive H-A in each training seed AND accuracy drop<=1pp",
+    "no_adaptive_extra_games": true,
+    "data_expansion": "No training-data expansion in this task; eligibility only after fresh clear-benefit gate",
+    "validation_status": "Previously viewed development50; sealed test unused"
+  },
+  "checkpoint_every": 32768,
+  "delta": 1.0
+}

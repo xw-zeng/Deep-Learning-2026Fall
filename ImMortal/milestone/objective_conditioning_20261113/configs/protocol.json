@@ -1,0 +1,266 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "checkpoint_every": 32768,
+  "created_unix": 1794561779.7626874,
+  "purpose": "Goal-conditioned policy pilot with no-goal pooled and single-objective controls",
+  "configurations": {
+    "C": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    },
+    "P": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    },
+    "F": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    },
+    "L": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    }
+  },
+  "goals": [
+    "standard",
+    "first",
+    "avoid_last"
+  ],
+  "utilities": [
+    [
+      3,
+      1.5,
+      0,
+      -4.5
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1
+    ]
+  ],
+  "arms": {
+    "C": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioning": "correct goal one-hot",
+      "target_terms_per_observation": 3
+    },
+    "P": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioning": "constant standard one-hot for all target goals",
+      "target_terms_per_observation": 3
+    },
+    "F": {
+      "goals": [
+        1
+      ],
+      "conditioning": "fixed first goal",
+      "target_terms_per_observation": 1
+    },
+    "L": {
+      "goals": [
+        2
+      ],
+      "conditioning": "fixed avoid-last goal",
+      "target_terms_per_observation": 1
+    }
+  },
+  "architecture": "Original40x192 trunk and DQN; zero-initialized6144-parameter FiLM after1024D trunk: (1+gamma(goal))*phi+beta(goal); same module for all4 new arms",
+  "loss": "mean_over_active_goals(0.5*MSE_chosen_goal+5*CQL_goal)+0.2*aux_next_rank_CE; trunk/BN and aux evaluated once per minibatch",
+  "labels": "GRP expected-utility current-round deltas; terminal potential=actual goal utility. Preserve standard A target bytes. First and avoid_last positive scales fitted using action-weighted training std only; no centering.",
+  "training_budget": {
+    "policy_games": 800,
+    "unique_action_rows": 524069,
+    "samples_each": 524288,
+    "new_runs": 8,
+    "cached_A_runs": 2,
+    "from_random_initialization": true,
+    "C_P_target_exposures_per_goal": 524288,
+    "F_L_target_exposures": 524288,
+    "C_P_total_target_exposures_each": 1572864,
+    "upstream_GRP_games": 16000
+  },
+  "run_order": [
+    [
+      "C",
+      202611124
+    ],
+    [
+      "C",
+      202611125
+    ],
+    [
+      "P",
+      202611124
+    ],
+    [
+      "P",
+      202611125
+    ],
+    [
+      "F",
+      202611124
+    ],
+    [
+      "F",
+      202611125
+    ],
+    [
+      "L",
+      202611124
+    ],
+    [
+      "L",
+      202611125
+    ]
+  ],
+  "arena_plan": {
+    "deal_start": 202611400,
+    "deal_count": 16,
+    "deal_key": 20261113,
+    "batch_deals": 8,
+    "policies": [
+      "CS",
+      "CF",
+      "CL",
+      "P",
+      "F",
+      "L"
+    ],
+    "new_games": 768,
+    "cached_A_games": 128,
+    "opponent": "frozen original baseline seed202611124",
+    "precision": "FP32",
+    "new_fresh_games": 0
+  },
+  "policy_modes": {
+    "CS": [
+      "C",
+      0
+    ],
+    "CF": [
+      "C",
+      1
+    ],
+    "CL": [
+      "C",
+      2
+    ],
+    "P": [
+      "P",
+      0
+    ],
+    "F": [
+      "F",
+      1
+    ],
+    "L": [
+      "L",
+      2
+    ]
+  },
+  "analysis": {
+    "primary": "avoid-last probability (1-last_rate); main contrasts CL-A, CL-P, CL-CS; CL-L tests sharing cost",
+    "secondary": "standard placement points and first rate for every policy; CF-F and CS-A; all exploratory",
+    "bootstrap_seed": 202611213,
+    "bootstrap_replicates": 20000,
+    "cluster": "full16 deal seeds; preserve4 seats and2 fixed training seeds",
+    "future_confirmation_gate": "CL has positive avoid-last difference vs A, P and CS in EACH training seed; pooled CL-L avoid-last >=-0.05; pooled CS-A points>=-0.15 and standard-mode development accuracy>=A-0.01; conditional action disagreement on multi-legal validation states >0. No significance claim from this gate.",
+    "no_adaptive_extra_games": true,
+    "no_data_expansion": true,
+    "no_fresh_confirmation_in_this_task": true,
+    "validation": "previously viewed screen50 learning curves and confirmation50 final diagnostics; sealed test untouched",
+    "budget_interpretation": "C and P have equal input, target and parameter budgets. Each specialist has equal per-objective exposures, but only one target per input. Compare C cost to combined three specialists including cached A; no claim of one-objective equal-supervision advantage."
+  },
+  "label_scales": [
+    1.0,
+    6.60329322093916,
+    6.476653042365394
+  ],
+  "scale_fit": {
+    "training_action_rows": 524069,
+    "mean_raw": [
+      0.00861972758080328,
+      0.0015074462858047897,
+      0.0008379974461600047
+    ],
+    "std_raw": [
+      0.8626904133141396,
+      0.13064548013384186,
+      0.13320003521434107
+    ],
+    "std_scaled": [
+      0.8626904133141396,
+      0.8626904133141396,
+      0.8626904133141396
+    ],
+    "centering": false
+  }
+}

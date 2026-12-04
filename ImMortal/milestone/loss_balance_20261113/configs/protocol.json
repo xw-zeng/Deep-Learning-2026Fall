@@ -1,0 +1,127 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "purpose": "Bounded 2x2 regression form x CQL coefficient study on unchanged A labels",
+  "configurations": {
+    "M1": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    },
+    "H1": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    }
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "created_unix": 1794555926.3145947,
+  "target_A": "Phi(k+1,p)-Phi(k,p), terminal Phi=Z(p); existing combined_impl checkpoints reused",
+  "loss": "regression + cql_weight*CQL +0.2*next_rank_CE; delta1; weights1 and5 only",
+  "training_budget": {
+    "new_runs": 4,
+    "reused_runs": 4,
+    "samples_each": 524288,
+    "policy_games": 800,
+    "from_random_initialization": true
+  },
+  "arena_plan": {
+    "exploration_deal_start": 202611400,
+    "fresh_deal_start": 202612000,
+    "deal_key": 20261113,
+    "shared_deal_seeds": 32,
+    "deal_batch_size": 8,
+    "seats": 4,
+    "opponent": "frozen original baseline seed202611124",
+    "exploration_new_games": 512,
+    "exploration_cached_games": 512,
+    "fresh_conditional_games": 512,
+    "FP32_all_models": true
+  },
+  "analysis": {
+    "screen": "Each new arm must have mean confirmation50 accuracy >= A-0.01 and exploratory points>A in EACH training seed. If both pass choose highest pooled point difference; exact tie choose M1. Freeze at most one candidate.",
+    "fresh_primary": "Selected candidate minus A;32 fresh paired deal clusters,20k bootstrap, seed202611193",
+    "exploration_bootstrap_seed": 202611191,
+    "validation_bootstrap_seed": 202611192,
+    "fresh_bootstrap_seed": 202611193,
+    "clear_benefit_gate": "fresh paired95% lower bound>0 AND positive difference in each seed AND accuracy guard",
+    "noninferiority_margin": 0.15,
+    "no_adaptive_extra_games": true,
+    "data_expansion": "No expansion or longer training in this task",
+    "validation_status": "Reused development50; sealed test untouched",
+    "factorial_interaction": "(H1-H)-(M1-A), descriptive paired differences on viewed data, not confirmatory significance",
+    "diagnostic": "Before training, fixed first2 training minibatches on cached final A and H, both seeds, FP32 train-mode gradients without optimizer updates; compare unweighted and weighted gradient norms and cosine on shared trunk; restore/check buffers and RNG; diagnostic does not alter frozen weights"
+  },
+  "checkpoint_every": 32768,
+  "delta": 1.0,
+  "arms": {
+    "A": {
+      "regression": "half_mse",
+      "cql_weight": 5,
+      "cached": true
+    },
+    "H": {
+      "regression": "huber",
+      "cql_weight": 5,
+      "cached": true
+    },
+    "M1": {
+      "regression": "half_mse",
+      "cql_weight": 1,
+      "cached": false
+    },
+    "H1": {
+      "regression": "huber",
+      "cql_weight": 1,
+      "cached": false
+    }
+  },
+  "run_order": [
+    [
+      "M1",
+      202611124
+    ],
+    [
+      "M1",
+      202611125
+    ],
+    [
+      "H1",
+      202611124
+    ],
+    [
+      "H1",
+      202611125
+    ]
+  ]
+}

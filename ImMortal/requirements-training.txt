@@ -1,0 +1,8 @@
+-r requirements-analysis.txt
+torch==2.7.1
+zstandard
+toml
+matplotlib
+tqdm
+tensorboard
+psutil

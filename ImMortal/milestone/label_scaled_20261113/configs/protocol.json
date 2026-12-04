@@ -1,0 +1,76 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "purpose": "Single-factor terminal-target scale diagnosis; policy data remain800 matches",
+  "configurations": {
+    "scaled_B": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    }
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "created_unix": 1794548240.0930228,
+  "target_A": "Phi(k+1,p)-Phi(k,p), terminal Phi=Z(p); existing combined_impl checkpoints reused",
+  "target_B": "Z(p) for every action in every round, gamma1, no scaling",
+  "loss": "0.5*MSE(Q_chosen,y)+5*CQL+0.2*next_rank_CE unchanged",
+  "training_budget": {
+    "new_scaled_runs": 2,
+    "reused_A_runs": 2,
+    "reused_raw_B_runs": 2,
+    "samples_each": 524288,
+    "policy_games": 800,
+    "from_random_initialization": true
+  },
+  "arena_plan": {
+    "exploration_deal_start": 202611400,
+    "fresh_deal_start": 202611600,
+    "deal_key": 20261113,
+    "shared_deal_seeds": 32,
+    "deal_batch_size": 8,
+    "seats": 4,
+    "opponent": "frozen original baseline seed202611124",
+    "exploration_new_games": 256,
+    "exploration_cached_games": 512,
+    "fresh_conditional_games": 512,
+    "FP32_all_models": true
+  },
+  "analysis": {
+    "exploration": "Compare S with cached A and B on previously viewed32 deals; descriptive/exploratory, not independent confirmation",
+    "confirmation_gate": "mean confirmation50 accuracy S-A >= -0.01 AND pooled exploratory points S-A >=0 AND S-B points >0 in EACH training seed",
+    "fresh_primary": "If gate passes,512 fresh A/S games; S-A mean placement points with paired32-deal-cluster20k bootstrap seed202611153; average seats and two fixed training seeds",
+    "exploration_bootstrap_seed": 202611151,
+    "validation_bootstrap_seed": 202611152,
+    "noninferiority_margin": 0.15,
+    "clear_benefit_gate": "Fresh primary lower95%CI>0 AND positive S-A in each training seed AND validation accuracy drop<=1pp",
+    "no_adaptive_extra_games": true,
+    "data_expansion": "Not run automatically in this scale-diagnosis task; eligibility only after independent fresh clear-benefit gate",
+    "validation_status": "Previously viewed development50; diagnostic only; sealed test unused"
+  },
+  "alpha": 0.3074414105840064,
+  "alpha_fit": "train-action-weighted std(A)/std(B), no validation/test fitting",
+  "checkpoint_every": 32768,
+  "target_S": "alpha*Z(p) for every action; positive scaling, no centering; objective ordering unchanged but learning/loss balance can change"
+}

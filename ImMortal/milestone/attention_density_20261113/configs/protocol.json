@@ -1,0 +1,72 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "initialization_pairing": "same-architecture default-init arms share exact weights; changed architectures pair random seeds and share DQN/aux initial weights; changed initialization is intentionally different",
+  "development_tolerances": {
+    "relative_mse_increase": 0.05,
+    "cql_increase": 0.05,
+    "action_accuracy_decrease": 0.01,
+    "interpretation": "predeclared engineering tolerances, not universal definitions of equal chess strength"
+  },
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "purpose": "User-requested attention every2/every3 follow-up; no old training or old evaluation reruns",
+  "configurations": {
+    "attention_every2": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "architecture",
+      "bn_samplewise": true,
+      "attention_every": 2
+    },
+    "attention_every3": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "architecture",
+      "bn_samplewise": true,
+      "attention_every": 3
+    }
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "arena_plan": {
+    "shared_deal_seeds": 8,
+    "seats": 4,
+    "models": 4,
+    "total_games": 128,
+    "opponent": "same frozen confirmation baseline seed202611124",
+    "deal_start": 202611200,
+    "deal_key": 20261112,
+    "placement_point_noninferiority_margin": 0.15,
+    "criterion": "paired deal-bootstrap lower 95% CI of candidate-minus-baseline mean points >= -0.15; insufficient precision means inconclusive, not equivalent",
+    "role": "small pilot; report interval width and do not certify large-data/converged strength"
+  },
+  "created_unix": 1794536907.7695982,
+  "statistical_note": "Previous confirmation50 and eight arena-deal results have been inspected. This extension is adaptive exploratory reuse, not a fresh independent confirmation. Marginal intervals do not correct for selecting among five configurations. Sealed test remains untouched.",
+  "training_budget": "4 runs only; each524288 presentations of the same800 games and shared16k GRP; reverse arm order for second seed"
+}

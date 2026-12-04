@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "created_unix": 1794568816.6545348,
+  "purpose": "Fixed offline queue: goal-gain weighted action learning and controlled continuation",
+  "seeds": [
+    202611124,
+    202611125
+  ],
+  "unit_samples": 524288,
+  "config": {
+    "batch": 512,
+    "loader": "native",
+    "optimizer": "adamw",
+    "precision": "fp16",
+    "initialization": "default",
+    "depth": 40,
+    "channels": 192,
+    "lr": 0.0004,
+    "weight_decay": 0.1,
+    "family": "implementation",
+    "bn_samplewise": true
+  },
+  "arms": {
+    "A": {
+      "goals": [
+        0
+      ],
+      "conditioned": false,
+      "weight_beta": 0
+    },
+    "C": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": true,
+      "weight_beta": 0
+    },
+    "W": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": true,
+      "weight_beta": 0.5
+    },
+    "PW": {
+      "goals": [
+        0,
+        1,
+        2
+      ],
+      "conditioned": false,
+      "weight_beta": 0.5
+    }
+  },
+  "goals": [
+    "standard",
+    "first",
+    "avoid_last"
+  ],
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "main_continuation_arms": [
+    "A",
+    "C",
+    "W",
+    "PW"
+  ],
+  "phase1_new_arms": [
+    "W",
+    "PW"
+  ],
+  "continuation_peak_lr": 0.0002,
+  "continuation_schedule": "Each predeclared continuation phase:32768-presentation warmup then cosine to10% of peak. Carry model/optimizer/scaler scale+tracker/RNG/data position. Set scaler growth_interval=1000000000 at phase boundaries. This is staged continuation, not a single uninterrupted16-pass cosine schedule.",
+  "weight_formula": "exp(0.5*clip((goal_delta-training_mean)/training_std,-2,2))/training_mean_exp; weight only per-action CQL/negative-log-softmax term; regression and aux unchanged. GRP round-delta weighting is not an estimated advantage and not a full AWR implementation.",
+  "scale_fit": {
+    "training_action_rows": 524069,
+    "mean_raw": [
+      0.00861972758080328,
+      0.0015074462858047897,
+      0.0008379974461600047
+    ],
+    "std_raw": [
+      0.8626904133141396,
+      0.13064548013384186,
+      0.13320003521434107
+    ],
+    "std_scaled": [
+      0.8626904133141396,
+      0.8626904133141396,
+      0.8626904133141396
+    ],
+    "centering": false
+  },
+  "label_scales": [
+    1.0,
+    6.60329322093916,
+    6.476653042365394
+  ],
+  "checkpoint_samples": 32768,
+  "checkpoint_seconds": 90,
+  "retention": "latest+previous full recovery states per task, all milestone finals, all interrupted snapshots and traces",
+  "arena": {
+    "deal_start": 202611400,
+    "deals": 16,
+    "key": 20261113,
+    "batch_deals": 8,
+    "precision": "FP32",
+    "opponent": "original baseline seed202611124"
+  },
+  "fresh": {
+    "only_at_budget": 4,
+    "start": 202612500,
+    "deals": 32,
+    "key": 20261113,
+    "policies": [
+      "A0",
+      "W0"
+    ],
+    "gate": "W0-A0 point difference positive in both training seeds, pooled>=0.15 and paired-deal95%CI lower>0; W0-C0 and W0-PW0 positive in both seeds; W0 action accuracy>=A0-0.01. Exactly one fresh comparison, otherwise skipped."
+  },
+  "bootstrap_seed": 202611313,
+  "bootstrap_replicates": 20000,
+  "primary": "W standard vs A standard at4 units; remaining budgets and goal metrics exploratory learning curves, not repeated confirmation attempts.",
+  "limits": "800 unchanged policy games;524069 unique action rows; unit524288 is approximately one pass, not one exact epoch; upstream GRP16k. Existing viewed development/deals. Fixed2 seeds and1 opponent. No training-data expansion. No automatic extra-budget tuning.",
+  "source_literature": [
+    "https://arxiv.org/abs/1910.00177",
+    "https://is.mpg.de/ei/publications/peters_picml_2007"
+  ],
+  "estimated_hours": {
+    "phase1_weighted_pilot": [
+      1,
+      1.5
+    ],
+    "continuation_to2": [
+      2,
+      2.5
+    ],
+    "continuation_to4": [
+      3,
+      3.5
+    ],
+    "continuation_to8": [
+      5,
+      6
+    ],
+    "continuation_to16": [
+      8,
+      10
+    ],
+    "fresh_if_gate_passes": [
+      0.5,
+      0.75
+    ]
+  },
+  "user_stop_policy": "Graceful stop at optimizer-step or32-game batch boundary; generate report-ready evidence; force kill resumes last atomic checkpoint. No automatic milestone prose draft."
+}

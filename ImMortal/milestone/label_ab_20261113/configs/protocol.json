@@ -1,0 +1,65 @@
+{
+  "phase_samples": {
+    "screen": 16384,
+    "refine": 131072,
+    "confirm": 524288
+  },
+  "schedule": "linear warmup for min(32768,total_samples/8) seen samples, cosine decay to 10 percent of peak; align progress by samples rather than optimizer steps",
+  "numerics": "deterministic kernels; TF32 off; FP32 parameters; fixed FP16 loss scale128; failure rather than skipped updates; validation uniformly FP32",
+  "hardware": {
+    "torch": "2.7.1+cu128",
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "bf16_supported": true,
+    "compile_status": "Triton not installed; no compiler/toolchain installation in this bounded experiment"
+  },
+  "purpose": "Stage2 label A/B then prospectively specified fresh paired games; expand data only after clear benefit",
+  "configurations": {
+    "terminal_B": {
+      "batch": 512,
+      "loader": "native",
+      "optimizer": "adamw",
+      "precision": "fp16",
+      "initialization": "default",
+      "depth": 40,
+      "channels": 192,
+      "lr": 0.0004,
+      "weight_decay": 0.1,
+      "family": "implementation",
+      "bn_samplewise": true
+    }
+  },
+  "confirmation_seeds": [
+    202611124,
+    202611125
+  ],
+  "created_unix": 1794539810.034211,
+  "target_A": "Phi(k+1,p)-Phi(k,p), terminal Phi=Z(p); existing combined_impl checkpoints reused",
+  "target_B": "Z(p) for every action in every round, gamma1, no scaling",
+  "loss": "0.5*MSE(Q_chosen,y)+5*CQL+0.2*next_rank_CE; unchanged",
+  "training_budget": {
+    "new_B_runs": 2,
+    "reused_A_runs": 2,
+    "samples_each": 524288,
+    "policy_games": 800,
+    "from_random_initialization": true
+  },
+  "arena_plan": {
+    "deal_start": 202611400,
+    "deal_key": 20261113,
+    "shared_deal_seeds": 32,
+    "deal_batch_size": 8,
+    "seats": 4,
+    "models": 4,
+    "total_games": 512,
+    "opponent": "frozen original baseline seed202611124",
+    "FP32_all_models": true
+  },
+  "analysis": {
+    "primary": "B-minus-A mean placement points, average two fixed training seeds and four rotated seats per deal; paired deal-cluster bootstrap20k with seed202611133",
+    "clear_benefit_gate": "95% lower bound >0 AND positive mean difference in each training seed AND validation action accuracy drop <=1pp; then consider first nested1600-policy-game experiment, not full data",
+    "noninferiority_margin": 0.15,
+    "no_adaptive_extra_games": true,
+    "validation_status": "Previously viewed development50; diagnostic, not fresh test",
+    "cross_target_mse": "Report MSE against both A and B target definitions for both models; never infer policy superiority from own-target loss"
+  }
+}
